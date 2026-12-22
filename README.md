@@ -3,7 +3,7 @@
 > A glassmorphism Hexo theme with draggable windows, inertial motion, and built-in music player.  
 > 玻璃拟态 Hexo 主题：可拖拽窗口、惯性滑行、内置音乐播放器、响应式布局。
 
-![preview](docs/preview.png)
+![preview](preview.png)
 
 ## Features / 特性
 
