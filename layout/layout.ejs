@@ -1,0 +1,7 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title><%= page.title || config.title %></title>
+<link rel="icon" href="<%=url_for('icons/avatar.svg')%>"><link rel="stylesheet" href="<%=url_for('island.css')%>">
+<body data-start="<%=theme.start%>" data-soft="<%=theme.softness%>">
+<header><button id="mode" aria-label="切换明暗"><svg viewBox="0 0 24 24"><path d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z"/></svg></button>
+<nav><button>EN</button><button>CN</button></nav></header>
+<main><%-body%></main><script src="<%=url_for('island.js')%>"></script></body></html>

@@ -1,0 +1,15 @@
+<section class="posts"><h2><span data-en="Journal">文章</span><small><%=page.current%> / <%=page.total||1%></small></h2>
+<div class="scroll"><div class="list"><% page.posts.each(p=>{ %>
+<a href="<%=url_for(p.path)%>"><div><b><%=p.title%></b><time><%=date(p.date,'YYYY.MM.DD')%></time></div><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></a><% }) %></div>
+<div class="pager"><% if(page.prev){%><a data-en="Previous" href="<%=url_for(page.prev_link)%>">上一页</a><%}%>
+<% if(page.next){%><a data-en="Next" href="<%=url_for(page.next_link)%>">下一页</a><%}%></div>
+<footer><span id="clock"></span><br>Powered by Hexo · Glass Island</footer></div></section>
+<div class="identity"><img width="122" src="<%=url_for('icons/avatar.svg')%>"><h1><%=config.author%></h1></div>
+<aside><section><h2><span data-en="Music">音乐</span><svg viewBox="0 0 24 24"><path d="M3 10v4m5-9v14m5-16v18m5-14v10m4-7v4"/></svg></h2>
+<div class="scroll"><% const songs=tracks(); songs.forEach((s,i)=>{ %><button class="track" data-src="<%=url_for('Music/'+s)%>"><small>0<%=i+1%></small><%=s.replace(/\.[^.]+$/,'')%></button><% }) %>
+<% if(songs.length){%><audio controls preload="metadata" src="<%=url_for('Music/'+songs[0])%>"></audio><%}else{%><p data-en="No tracks">暂无音乐</p><%}%></div></section>
+<section class="social"><h2 data-en="Links">联系</h2>
+<% for(const [name,url,d] of [['GitHub',theme.github,'M9 22v-4C1 18 1 8 5 6L5 2 10 4H14L19 2V6C23 8 23 18 15 18V22M9 20Q5 21 3 17'],['QQ',theme.qq,'M5 12C5 -2 19 -2 19 12Q24 21 19 17Q18 20 15 20Q21 23 12 22Q3 23 9 20Q6 20 5 17Q0 21 5 12ZM6 12Q12 15 18 12M10 7V8M14 7V8']]) if(url){%>
+<a href="<%=url%>"><svg viewBox="0 0 24 24"><path d="<%=d%>"/></svg><%=name%></a><%}%></div></section></aside>
+
+<button id="restore" hidden data-en="Reset layout">恢复布局</button>
