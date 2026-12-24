@@ -1,9 +1,121 @@
+
 # Glass Island
 
-已有 Hexo 站点可只复制 themes/glass-island 到相同位置，安装 hexo-renderer-ejs、hexo-generator-index、hexo-renderer-marked 和 hexo-generator-archive。站点 _config.yml 设 theme 为 glass-island，按实际地址设置 url 和 root，例如 https://name.github.io/blog 与 /blog/。根站用 / 。建议每页 5 篇。更换资源后执行 npx hexo clean && npx hexo generate。
+> A glassmorphism Hexo theme with draggable windows, inertial motion, built-in music player, Open-Meteo weather, and liquid glass rendering.  
+> 玻璃拟态 Hexo 主题：可拖拽窗口、惯性滑行、内置音乐播放器、Open-Meteo 实时天气、液态玻璃渲染。
 
-主题目录内可自由修改、使用和再分发本包原创代码、图画与音乐。依赖遵循各自许可。
-- _config.yml 中 github、qq 请填写个人主页完整链接，留空隐藏。start 是启用时间，softness 控制形变。
-- source/icons 内替换 background.png 和 avatar.svg。使用其他头像格式需同步修改 layout 里的文件名。
-- source/Music 中放入有权发布的 MP3，构建时自动扫描。其他格式建议先执行 ffmpeg -i input.flac -b:a 160k "source/Music/曲名.mp3"。切换文章会停止播放。
-- 手机或电脑按住标题栏拖动，松手后惯性滑行。正文可单独滚动。双击标题复位单个窗口，点击恢复布局或按 Esc 复位全部。窗口在可视区域内移动，底部预留复位空间。改变视口宽度会自动复位。手机竖屏单列，600 至 950 像素横屏双列，更窄时保持单列，宽于 950 像素使用桌面布局。语言切换只影响界面。玻璃采用背景模糊、指针高光、速度形变和阻尼滑行。
+![preview](preview.png)
+
+## Features / 特性
+
+- **Liquid Glass rendering** — backdrop blur + edge refraction highlights + pointer-following light + drag velocity deformation
+- **Glassmorphism UI** — frosted glass panels, layered highlights, soft shadows, light/dark toggle
+- **Draggable windows** — drag by title bar, inertial glide on release, double-click reset, Esc reset all
+- **Responsive layout** — mobile single column; 600–950px two columns; >950px desktop layout
+- **Built-in music player** — auto-scans `source/Music/*.mp3`, stops on article switch
+- **Open-Meteo weather** — browser Geolocation (optional) + no-API-key Open-Meteo; falls back to configured city/cache when denied or offline
+- **i18n** — EN / ZH-CN interface switching, independent of article content
+- **Minimal config** — `github`, `qq`, `start`, `softness`, `weather`
+
+## Requirements / 环境要求
+
+- Hexo 6.x / 7.x / 8.x
+- Node.js 18+
+- Plugins:
+
+```bash
+npm install hexo-renderer-ejs hexo-generator-index hexo-renderer-marked hexo-generator-archive
+```
+
+Installation / 安装
+
+```bash
+cd your-hexo-site/themes
+git clone https://github.com/stream-source-wyf/Hexo-Theme-Glass-Island.git glass-island
+```
+
+站点 _config.yml：
+
+```yaml
+theme: glass-island
+url: https://name.github.io/blog
+root: /blog/   # 根站用 /
+```
+
+构建：
+
+```bash
+npm install
+npx hexo clean
+npx hexo generate
+npx hexo server
+```
+
+Configuration / 配置
+
+themes/glass-island/_config.yml：
+
+```yaml
+github: https://github.com/yourname
+qq: https://wpa.qq.com/msgrd?v=3&uin=123456789&site=qq&menu=yes
+start: 2026-12-25
+softness: 1.0
+
+weather:
+  enable: true
+  default_city: Ningbo
+  language: zh
+  refresh_minutes: 30
+```
+
+素材替换
+
+· 背景：source/icons/background.png
+· 头像：source/icons/avatar.svg
+· 音乐：source/Music/*.mp3
+
+转码：
+
+```bash
+ffmpeg -i input.flac -b:a 160k "source/Music/track.mp3"
+```
+
+Liquid Glass / 液态玻璃说明
+
+Glass Island 的液态玻璃层由纯前端实现，不依赖重型 WebGL 框架：
+
+· 背景模糊与色彩增强
+· 边缘折射/高光带
+· 指针跟随光源（--light-x / --light-y）
+· 拖动速度形变与阻尼惯性
+· 低性能/触屏设备自动降级为轻量模糊与静态高光
+
+Weather / 天气
+
+使用 Open-Meteo，无需 API Key：
+
+· 浏览器 navigator.geolocation 获取经纬度
+· 拒绝定位/超时/离线时回退默认城市或本地缓存
+· 映射 WMO weather code 到纯绘制图标（无 emoji）
+· 支持中英文文案
+
+Interaction / 交互
+
+· 按住标题栏拖动，松手惯性滑行
+· 双击标题复位单窗
+· Esc 复位全部
+· 窗口限制在可视区域
+· 改变视口宽度自动复位
+· 手机竖屏单列；600–950px 横屏双列；>950px 桌面布局
+
+License / 许可证
+
+代码部分采用 GNU General Public License v3.0 (GPL-3.0)，详见 LICENSE。
+
+source/Music、图片、字体等素材不自动继承代码许可证，仅允许上传你有权发布的素材；版权归各自作者所有。
+
+Credits / 致谢
+
+· Built with Hexo
+· Theme concept & code: stream-source-wyf
+· Powered by GPT-6.5 Astra / Codex pairing
