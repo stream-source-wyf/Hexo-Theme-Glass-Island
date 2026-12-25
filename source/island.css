@@ -69,3 +69,37 @@ body:has(.floating){padding-bottom:68px}
 }
 @media(max-height:530px){section:not(.social){max-height:calc(100dvh - 82px)}.social{gap:8px}}
 @media(prefers-reduced-motion:reduce){nav:before,body:before{transition:none}}
+/* Glass transmits 70% of the background before highlights. */
+body{--glass:rgb(255 255 255 / 30%);--tile:#ffffff38}
+body.dark{--glass:rgb(14 21 44 / 30%);--tile:#080d252e}
+.dark:before{filter:brightness(.35) saturate(.9)}
+nav:before{transition:none}
+nav button{z-index:1}
+.soft,.forecast,.codebar{display:flex;align-items:center;justify-content:space-between}
+.soft{flex-wrap:wrap;width:min(210px,90%);margin:22px auto;padding:13px 18px;border-radius:24px;font-size:14px;color:#1c233e;text-shadow:none;background:#ffffff96;backdrop-filter:blur(12px);border:1px solid #fffb}
+.soft input{width:100%;margin:8px 0 0;accent-color:#4c507e;cursor:pointer}
+.weather{margin-top:18px}
+.forecast{font-size:13px;margin-top:14px}
+.forecast button,.codebar button{padding:7px 12px;background:var(--tile);border-radius:18px}
+#conditions{font-weight:600;overflow-wrap:anywhere}
+article h2{cursor:auto;touch-action:auto;user-select:text;display:block;margin:1em 0 .5em}
+article figure.highlight,article>pre,article :not(figure *)>pre{margin:0 0 1.3em;overflow:auto;background:#191f34;color:#e2e8fa;border-radius:0 0 17px 17px;padding:16px;line-height:1.6}
+article figure pre{margin:0;overflow:visible}
+article pre{font:14px/1.65 Consolas,monospace}
+.codebar{background:#272f49;color:#eef2ff;padding:7px 15px;font:13px Consolas,monospace;border-radius:17px 17px 0 0}
+.codebar button{background:#ffffff20}
+.gutter{color:#9aa9c4;padding-right:16px;user-select:none}
+.highlight :is(.keyword,.tag,.selector-tag,.built_in,.operator){color:#d9aeff}
+.highlight :is(.string,.attr,.regexp,.attribute){color:#99ebc3}
+.highlight :is(.number,.literal,.variable,.params){color:#ffbf8c}
+.highlight :is(.title,.name,.function,.symbol){color:#88cfff}
+.highlight .comment{color:#a1b0cc;font-style:italic}
+section{isolation:isolate}
+section h2{touch-action:none}
+body.aiming,body.aiming *{cursor:grabbing!important;user-select:none}
+.target{position:fixed;pointer-events:none;z-index:2147483646;border-radius:32px;border:2px dashed #fff9;box-shadow:0 0 0 1px #15214b30}
+@media(min-width:600px) and (max-width:950px) and (orientation:landscape){
+ main:has(section) .identity{margin-top:0;width:100%;flex-wrap:wrap}
+ .soft{margin:0;width:175px}
+}
+@media(max-width:950px){.soft{margin:10px auto}.weather{margin-top:18px}}
